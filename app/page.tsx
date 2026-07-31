@@ -15,13 +15,19 @@ import Slide8Component from '@/components/Slide8Component';
 import Slide9Component from '@/components/Slide9Component';
 import Slide10Component from '@/components/Slide10Component';
 import FarewellFinalSlide from '@/components/FarewellFinalSlide';
+import Gv2Slide from '@/components/Gv2Slide';
+import Gv1Slide from '@/components/Gv1Slide';
+import Gv4Slide from '@/components/Gv4Slide';
+import Gv3Slide from '@/components/Gv3Slide';
+import Gv5Slide from '@/components/Gv5Slide';
+import Gv7Slide from '@/components/Gv7Slide';
 
 export default function Home() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [direction, setDirection] = useState(0);
   const [isWishModalOpen, setIsWishModalOpen] = useState(false);
 
-  const TOTAL_SLIDES = 12;
+  const TOTAL_SLIDES = 18;
 
   const goToSlide = useCallback((newIndex: number) => {
     if (newIndex < 0 || newIndex >= TOTAL_SLIDES) return;
@@ -104,25 +110,37 @@ export default function Home() {
       case 1:
         return <ProfileSlide />;
       case 2:
-        return <Slide7Component />; // Slide 3: Tamil Verses & Philosophy (slide7.png, NO QUOTE)
+        return <Gv5Slide />; // Slide 3: gv5.jpeg (The Legend of CSE)
       case 3:
-        return <Slide3Component />; // Slide 4: Art of Explaining & Inspiring (slide3.png)
+        return <Slide7Component />; // Slide 4: Tamil Verses & Philosophy (slide7.png, NO QUOTE)
       case 4:
-        return <Slide4Component />; // Slide 5: Tea & Biscuits in Sunday classes (slide4.png)
+        return <Slide3Component />; // Slide 5: Art of Explaining & Inspiring (slide3.png)
       case 5:
-        return <Slide6Component />; // Slide 6: Engineering Mindset & Logic (slide6.png, NO QUOTE)
+        return <Slide4Component />; // Slide 6: Tea & Biscuits in Sunday classes (slide4.png)
       case 6:
-        return <Slide10Component />; // Slide 7: Resonance of Minds & Harmony (slide10.png, English Quote)
+        return <Slide6Component />; // Slide 7: Engineering Mindset & Logic (slide6.png, NO QUOTE)
       case 7:
-        return <Slide8Component />; // Slide 8: Temple Peacock Feeding (slide8.png, NO QUOTE)
+        return <Slide10Component />; // Slide 8: Resonance of Minds & Harmony (slide10.png, English Quote)
       case 8:
-        return <Slide9Component />; // Slide 9: Cabin Sparrow Feeding Boondi (slide9.png, NO QUOTE)
+        return <Slide8Component />; // Slide 9: Temple Peacock Feeding (slide8.png, NO QUOTE)
       case 9:
-        return <Slide5Component />; // Slide 10: Words of Wisdom (slide5.png, Horse Question)
+        return <Slide9Component />; // Slide 10: Cabin Sparrow Feeding Boondi (slide9.png, NO QUOTE)
       case 10:
-        return <QuoteSlide />; // Slide 11: Standalone Wisdom Quote Slide ("இறைவன் கொடுக்க மறுப்பதை...")
+        return <Slide5Component />; // Slide 11: Words of Wisdom (slide5.png, Horse Question)
       case 11:
-        return <FarewellFinalSlide />; // Slide 12: FINAL FAREWELL SLIDE ("Thank You So Much Sir. Miss You So Much Sir.")
+        return <Gv7Slide />; // Slide 12: gv7.jpeg (Lab Mentorship & Practical Guidance 💻 — RIGHT AFTER HORSE QUESTION SLIDE!)
+      case 12:
+        return <Gv2Slide />; // Slide 13: gv2.jpeg (A New Chapter Begins)
+      case 13:
+        return <Gv1Slide />; // Slide 14: gv1.jpeg (Happy Retirement GV Sir)
+      case 14:
+        return <Gv4Slide />; // Slide 15: gv4.jpeg (Legends Never Retire)
+      case 15:
+        return <QuoteSlide />; // Slide 16: Standalone Wisdom Quote Slide ("இறைவன் கொடுக்க மறுப்பதை...") — RIGHT BEFORE THANK YOU SLIDE!
+      case 16:
+        return <FarewellFinalSlide />; // Slide 17: THANK YOU SLIDE ("Thank You So Much Sir. Miss You So Much Sir.")
+      case 17:
+        return <Gv3Slide />; // Slide 18 (FINAL VERY LAST SLIDE): gv3.jpeg (Grand Finale & Signing Off)
       default:
         return null;
     }
@@ -171,7 +189,7 @@ export default function Home() {
       )}
 
       {/* Bottom Floating Slide Indicator Dots */}
-      <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 px-4 py-2 rounded-2xl bg-white/90 border border-slate-300 flex items-center gap-2 shadow-xl backdrop-blur-md">
+      <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 px-4 py-2 rounded-2xl bg-white/90 border border-slate-300 flex items-center gap-1.5 shadow-xl backdrop-blur-md max-w-full overflow-x-auto">
         {Array.from({ length: TOTAL_SLIDES }).map((_, idx) => {
           const isActive = currentSlide === idx;
           return (
@@ -180,8 +198,8 @@ export default function Home() {
               onClick={() => goToSlide(idx)}
               className={`h-2.5 rounded-full transition-all duration-300 ${
                 isActive
-                  ? 'w-8 bg-amber-500 shadow-md shadow-amber-500/30'
-                  : 'w-2.5 bg-slate-300 hover:bg-slate-400'
+                  ? 'w-6 bg-amber-500 shadow-md shadow-amber-500/30'
+                  : 'w-2 bg-slate-300 hover:bg-slate-400'
               }`}
               title={`Go to slide ${idx + 1}`}
             />

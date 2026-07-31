@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Heart, Sparkles, UserCheck, BookOpen, Coffee, Compass, Quote, Cpu, Feather, ScrollText, Activity } from 'lucide-react';
+import { Heart, Sparkles, UserCheck, BookOpen, Coffee, Compass, Quote, Cpu, Feather, ScrollText, Activity, Award, Camera, Crown, Landmark, Laptop } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
 interface NavbarProps {
@@ -22,16 +22,22 @@ export default function Navbar({ activeSlide, onSelectSlide, onOpenWishModal }: 
   const navItems = [
     { label: 'Tribute', icon: Sparkles, color: 'text-amber-600', slide: 0 },
     { label: 'Profile (30 Yrs)', icon: UserCheck, color: 'text-indigo-600', slide: 1 },
-    { label: 'Tamil Verses 📜', icon: ScrollText, color: 'text-amber-700', slide: 2 },
-    { label: 'Teaching', icon: BookOpen, color: 'text-rose-600', slide: 3 },
-    { label: 'Special Classes ☕', icon: Coffee, color: 'text-amber-600', slide: 4 },
-    { label: 'Engineer Mindset ⚙️', icon: Cpu, color: 'text-emerald-600', slide: 5 },
-    { label: 'Tuning Fork 🎼', icon: Activity, color: 'text-purple-600', slide: 6 },
-    { label: 'Temple Peacocks 🦚', icon: Feather, color: 'text-blue-600', slide: 7 },
-    { label: 'Sparrows & Boondi 🐦', icon: Heart, color: 'text-pink-600', slide: 8 },
-    { label: 'Words of Wisdom 🌟', icon: Compass, color: 'text-amber-600', slide: 9 },
-    { label: 'Wisdom Quote 🌟', icon: Quote, color: 'text-amber-600', slide: 10 },
-    { label: 'Thank You Sir ❤️', icon: Heart, color: 'text-rose-600', slide: 11 },
+    { label: 'Legend of CSE 🏛️', icon: Landmark, color: 'text-emerald-600', slide: 2 },
+    { label: 'Tamil Verses 📜', icon: ScrollText, color: 'text-amber-700', slide: 3 },
+    { label: 'Teaching', icon: BookOpen, color: 'text-rose-600', slide: 4 },
+    { label: 'Special Classes ☕', icon: Coffee, color: 'text-amber-600', slide: 5 },
+    { label: 'Engineer Mindset ⚙️', icon: Cpu, color: 'text-emerald-600', slide: 6 },
+    { label: 'Tuning Fork 🎼', icon: Activity, color: 'text-purple-600', slide: 7 },
+    { label: 'Temple Peacocks 🦚', icon: Feather, color: 'text-blue-600', slide: 8 },
+    { label: 'Sparrows & Boondi 🐦', icon: Heart, color: 'text-pink-600', slide: 9 },
+    { label: 'Words of Wisdom 🌟', icon: Compass, color: 'text-amber-600', slide: 10 },
+    { label: 'Lab Mentorship 💻', icon: Laptop, color: 'text-indigo-600', slide: 11 },
+    { label: 'New Chapter 🎖️', icon: Award, color: 'text-amber-700', slide: 12 },
+    { label: 'Retirement Art 🎨', icon: Sparkles, color: 'text-rose-600', slide: 13 },
+    { label: 'Legend GV 👑', icon: Crown, color: 'text-amber-600', slide: 14 },
+    { label: 'Wisdom Quote 🌟', icon: Quote, color: 'text-amber-600', slide: 15 },
+    { label: 'Thank You Sir ❤️', icon: Heart, color: 'text-rose-600', slide: 16 },
+    { label: 'Signing Off 🎙️', icon: Camera, color: 'text-purple-600', slide: 17 },
   ];
 
   return (
@@ -57,7 +63,7 @@ export default function Navbar({ activeSlide, onSelectSlide, onOpenWishModal }: 
         </button>
 
         {/* Slide Navigation Tabs */}
-        <div className="hidden lg:flex items-center gap-1 p-1 rounded-2xl glass-card border border-slate-200">
+        <div className="hidden xl:flex items-center gap-1 p-1 rounded-2xl glass-card border border-slate-200 overflow-x-auto">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeSlide === item.slide;
@@ -65,7 +71,7 @@ export default function Navbar({ activeSlide, onSelectSlide, onOpenWishModal }: 
               <button
                 key={item.slide}
                 onClick={() => onSelectSlide(item.slide)}
-                className={`px-2 py-1.5 rounded-xl text-[11px] font-semibold transition-all flex items-center gap-1 font-sans ${
+                className={`px-2 py-1 rounded-xl text-[10px] font-semibold transition-all flex items-center gap-1 font-sans whitespace-nowrap ${
                   isActive
                     ? 'bg-amber-500 text-white shadow-md scale-105 font-bold'
                     : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100'

@@ -75,9 +75,11 @@ export default function FarewellFinalSlide() {
 
           {/* DEDICATED BIGGER & BOLDER 2023–2027 BATCH TRIBUTE BADGE */}
           <div className="mt-2 pt-6 border-t border-amber-200/80 w-full max-w-xl flex flex-col items-center space-y-4">
-            <div className="inline-flex items-center justify-center gap-2.5 px-7 py-3 rounded-2xl bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 text-slate-950 font-black text-xl sm:text-3xl shadow-lg ring-2 ring-amber-300 transform hover:scale-105 transition-transform">
-              <GraduationCap className="w-7 h-7 sm:w-8 sm:h-8 text-slate-950" />
-              <span>With Love & Respect — 2023–2027 Batch</span>
+            <div className="inline-flex items-center justify-center gap-2.5 px-7 py-3 rounded-2xl bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 text-slate-950 font-black text-xl sm:text-3xl shadow-lg ring-2 ring-amber-300 transform hover:scale-105 transition-transform text-center flex-wrap sm:flex-nowrap">
+              <GraduationCap className="w-7 h-7 sm:w-8 sm:h-8 text-slate-950 shrink-0" />
+              <span>
+                With Love & Respect — <span className="inline-block whitespace-nowrap">2023–2027 Batch</span>
+              </span>
             </div>
 
             <p className="text-lg sm:text-xl font-extrabold text-slate-800 pt-2">
