@@ -49,6 +49,7 @@ export interface StaffProfile {
   email: string;
   contactNumber: string;
   profilePhoto: string;
+  oldPhoto: string;
   secondaryPhoto: string;
   slide3Photo: string;
   slide4Photo: string;
@@ -95,6 +96,7 @@ export const staffProfile: StaffProfile = {
   email: "venkatachalam@irttech.ac.in",
   contactNumber: "9842794127",
   profilePhoto: "/gv sir profile.jpeg",
+  oldPhoto: "/gv_sir_old.jpeg",
   secondaryPhoto: "/gv sir 2.jpeg",
   slide3Photo: "/slide3.png",
   slide4Photo: "/slide4.png",

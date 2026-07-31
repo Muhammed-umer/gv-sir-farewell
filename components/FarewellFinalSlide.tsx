@@ -2,7 +2,7 @@
 
 import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Heart, Sparkles, Award } from 'lucide-react';
+import { Heart, Sparkles, GraduationCap } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { staffProfile } from '@/data/farewellData';
 
@@ -50,49 +50,44 @@ export default function FarewellFinalSlide() {
           transition={{ duration: 0.5 }}
           className="mb-6"
         >
-          <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-amber-100 border border-amber-300 text-amber-800 text-xs font-extrabold uppercase tracking-wider">
-            <Sparkles className="w-4 h-4 text-amber-600" />
+          <span className="inline-flex items-center gap-1.5 px-4.5 py-2 rounded-full bg-amber-100 border border-amber-300 text-amber-800 text-xs sm:text-sm font-extrabold uppercase tracking-wider shadow-sm">
+            <Sparkles className="w-4.5 h-4.5 text-amber-600" />
             <span>30 Years of Unforgettable Legacy (1996 – 2027)</span>
           </span>
         </motion.div>
 
-        {/* Final Thank You Glass Card */}
+        {/* Final Thank You Glass Card (NO PHOTO CONTAINER) */}
         <motion.div 
           initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6 }}
-          className="glass-card p-8 sm:p-12 rounded-3xl border-2 border-amber-300 shadow-2xl bg-white/95 relative text-center flex flex-col items-center"
+          className="glass-card p-8 sm:p-14 rounded-3xl border-2 border-amber-300 shadow-2xl bg-white/95 relative text-center flex flex-col items-center"
         >
-          {/* Profile Photo with Shimmering Golden Metallic Ring */}
-          <div className="w-40 h-40 sm:w-48 sm:h-48 rounded-full p-2 bg-gradient-to-tr from-amber-300 via-yellow-500 to-amber-600 shadow-[0_0_35px_rgba(245,158,11,0.45)] mb-6 ring-4 ring-amber-400">
-            <div className="w-full h-full rounded-full bg-white overflow-hidden relative border-3 border-amber-300">
-              <img 
-                src={staffProfile.profilePhoto} 
-                alt={staffProfile.name}
-                className="w-full h-full object-cover object-[center_35%]"
-              />
-            </div>
-          </div>
-
+          
           {/* Heartfelt Thank You & Miss You Headings */}
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight mb-2">
-            Thank You So Much, Sir! <Heart className="w-8 h-8 text-rose-500 fill-rose-500 inline ml-1 animate-bounce" />
+          <h2 className="text-4xl sm:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight mb-2">
+            Thank You So Much, Sir! <Heart className="w-10 h-10 text-rose-500 fill-rose-500 inline ml-1 animate-bounce" />
           </h2>
 
-          <p className="text-2xl sm:text-4xl font-extrabold text-amber-600 gold-gradient-text tracking-wide mb-4">
+          <p className="text-3xl sm:text-5xl font-extrabold text-amber-600 gold-gradient-text tracking-wide mb-6">
             Miss You So Much, Sir!
           </p>
 
-          <div className="mt-4 pt-4 border-t border-amber-200/80 w-full max-w-lg">
-            <p className="text-sm sm:text-base font-bold text-slate-700">
+          {/* DEDICATED BIGGER & BOLDER 2023–2027 BATCH TRIBUTE BADGE */}
+          <div className="mt-2 pt-6 border-t border-amber-200/80 w-full max-w-xl flex flex-col items-center space-y-4">
+            <div className="inline-flex items-center justify-center gap-2.5 px-7 py-3 rounded-2xl bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 text-slate-950 font-black text-xl sm:text-3xl shadow-lg ring-2 ring-amber-300 transform hover:scale-105 transition-transform">
+              <GraduationCap className="w-7 h-7 sm:w-8 sm:h-8 text-slate-950" />
+              <span>With Love & Respect — 2023–2027 Batch</span>
+            </div>
+
+            <p className="text-lg sm:text-xl font-extrabold text-slate-800 pt-2">
               {staffProfile.name} ({staffProfile.shortName})
             </p>
-            <p className="text-xs sm:text-sm text-slate-500 font-medium">
+            <p className="text-sm text-slate-600 font-semibold">
               {staffProfile.role}, {staffProfile.department}
             </p>
-            <p className="text-xs text-amber-800 font-semibold mt-1 flex items-center justify-center gap-1">
-              <Award className="w-3.5 h-3.5" />
-              <span>Government College of Engineering (GCE), Erode</span>
+            <p className="text-sm text-amber-800 font-bold">
+              Government College of Engineering (GCE), Erode
             </p>
           </div>
 
